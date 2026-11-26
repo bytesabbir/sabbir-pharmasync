@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Conflict Reports')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: shell('conflicts', 'Deterministic Conflict & Discrepancy Reports (FR5)')}">
+    <div th:fragment="pageContent">
+        <div class="card">
+            <h3 style="margin-top:0;">Detected Conflicts</h3>
+            <table>
+                <thead><tr><th>Branch</th><th>Conflict Type</th><th>Batch</th><th>Receipt</th><th class="num">Affected Units</th><th class="num">Diff (BDT)</th><th>Details</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody>
+                <tr th:each="c : ${conflicts}">
+                    <td th:text="${c.branchId}"></td>
+                    <td th:text="${c.conflictType}"></td>
+                    <td th:text="${c.batchNumber}"></td>
+                    <td th:text="${c.referenceReceipt}"></td>
+                    <td class="num" th:text="${c.affectedUnits}"></td>
+                    <td class="num" th:text="${c.financialDifference}"></td>
+                    <td th:text="${c.description}"></td>
+                    <td th:text="${c.resolved ? 'RESOLVED' : 'OPEN'}" th:classappend="${c.resolved} ? 'status-ok' : 'status-bad'"></td>
+                    <td>
+                        <form th:if="${!c.resolved}" th:action="@{'/conflicts/' + ${c.conflictId} + '/resolve'}" method="post">
+                            <button type="submit" class="btn btn-outline">Mark Resolved</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="card">
+            <h3 style="margin-top:0;">Stock Count Tasks (Triggered by Negative Stock)</h3>
+            <table>
+                <thead><tr><th>Branch</th><th>Medicine</th><th>Batch</th><th class="num">Negative Units</th><th>Reason</th><th>Status</th></tr></thead>
+                <tbody>
+                <tr th:each="t : ${tasks}">
+                    <td th:text="${t.branchId}"></td>
+                    <td th:text="${t.medicineId}"></td>
+                    <td th:text="${t.batchNumber}"></td>
+                    <td class="num status-bad" th:text="${t.negativeStockUnits}"></td>
+                    <td th:text="${t.reason}"></td>
+                    <td th:text="${t.status}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

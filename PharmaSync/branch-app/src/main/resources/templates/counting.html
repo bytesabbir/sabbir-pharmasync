@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Stock Counting')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: shell('counting', 'Physical Stock Counting & Adjustments')}">
+    <div th:fragment="pageContent">
+        <div class="card">
+            <h3 style="margin-top:0;">Record Physical Stock Count</h3>
+            <form th:action="@{/counting}" method="post">
+                <div class="form-row">
+                    <div>
+                        <label>Batch</label>
+                        <select name="batchNumber" required>
+                            <option th:each="b : ${batches}" th:value="${b.batchNumber}"
+                                    th:text="${b.batchNumber + ' (' + b.medicineId + ' · System: ' + b.quantityUnits + ')'}"></option>
+                        </select>
+                    </div>
+                    <div><label>Physical Count (Units)</label><input name="physicalQuantityUnits" type="number" min="0" required/></div>
+                    <div><label>Reason</label><input name="reason" required placeholder="Damaged strips / Audit"/></div>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Stock Count</button>
+            </form>
+        </div>
+        <div class="card">
+            <h3 style="margin-top:0;">Count History</h3>
+            <table>
+                <thead><tr><th>Batch</th><th>Medicine</th><th class="num">System</th><th class="num">Physical</th><th class="num">Variance</th><th>Reason</th><th>By</th></tr></thead>
+                <tbody>
+                <tr th:each="c : ${counts}">
+                    <td th:text="${c.batchNumber}"></td>
+                    <td th:text="${c.medicineId}"></td>
+                    <td class="num" th:text="${c.systemQuantityUnits}"></td>
+                    <td class="num" th:text="${c.physicalQuantityUnits}"></td>
+                    <td class="num" th:text="${c.varianceUnits}"></td>
+                    <td th:text="${c.reason}"></td>
+                    <td th:text="${c.countedBy}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

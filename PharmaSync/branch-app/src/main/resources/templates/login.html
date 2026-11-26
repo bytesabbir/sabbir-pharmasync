@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Login — PharmaSync Branch</title>
+    <link rel="stylesheet" th:href="@{/css/pharmasync.css}"/>
+</head>
+<body style="display:flex; align-items:center; justify-content:center; min-height:100vh;">
+<div class="card" style="width:380px; max-width:92%;">
+    <h2 style="margin-top:0; color:var(--green-dark);">PharmaSync Branch POS</h2>
+    <p style="font-size:13px; color:var(--muted);">Offline-First Pharmacy Terminal (<span th:text="${branchId}">BR-01</span>)</p>
+    <div th:if="${param.error}" class="alert alert-error">Invalid username or password.</div>
+    <form th:action="@{/login}" method="post">
+        <div style="margin-bottom:12px;">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" value="pharmacist" required/>
+        </div>
+        <div style="margin-bottom:16px;">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" value="pharma123" required/>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+    </form>
+    <p style="font-size:12px; color:var(--muted); margin-top:14px;">Demo: pharmacist / pharma123 · cashier / cashier123</p>
+</div>
+</body>
+</html>

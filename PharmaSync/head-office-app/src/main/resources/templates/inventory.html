@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Central Inventory')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: shell('inventory', 'Central Batch Inventory')}">
+    <div th:fragment="pageContent">
+        <div class="card">
+            <table>
+                <thead><tr><th>Branch</th><th>Batch</th><th>Medicine</th><th>Expiry</th><th class="num">Units</th><th class="num">Sell Price</th><th>Status</th><th>Discrepancy</th></tr></thead>
+                <tbody>
+                <tr th:each="b : ${batches}">
+                    <td th:text="${b.branchId}"></td>
+                    <td th:text="${b.batchNumber}"></td>
+                    <td th:text="${b.medicineId}"></td>
+                    <td th:text="${b.expiryDate}"></td>
+                    <td class="num" th:text="${b.quantityUnits}"></td>
+                    <td class="num" th:text="${b.sellingPrice}"></td>
+                    <td th:text="${b.status}"></td>
+                    <td th:text="${b.discrepancyFlagged ? 'FLAGGED' : 'OK'}" th:classappend="${b.discrepancyFlagged} ? 'status-bad' : 'status-ok'"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

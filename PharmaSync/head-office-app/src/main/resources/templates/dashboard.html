@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Central Dashboard')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: shell('dashboard', 'Central Chain Dashboard')}">
+    <div th:fragment="pageContent">
+        <div class="grid-kpi">
+            <div class="card"><div class="kpi-label">Total Branches</div><div class="kpi-value" th:text="${totalBranches}">0</div></div>
+            <div class="card"><div class="kpi-label">Total Medicines</div><div class="kpi-value" th:text="${totalMedicines}">0</div></div>
+            <div class="card"><div class="kpi-label">Total Stock Value (BDT)</div><div class="kpi-value" th:text="${totalStockValue}">0</div></div>
+            <div class="card"><div class="kpi-label">Expiring (&le; 90 Days)</div><div class="kpi-value" th:text="${expiringSoonCount}">0</div></div>
+            <div class="card"><div class="kpi-label">Open Conflicts</div><div class="kpi-value" th:text="${openConflicts}">0</div></div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-top:0;">Filter Central View</h3>
+            <form th:action="@{/}" method="get" class="form-row">
+                <div>
+                    <label>Branch</label>
+                    <select name="branchId">
+                        <option value="">All Branches</option>
+                        <option th:each="b : ${branches}" th:value="${b.branchId}" th:text="${b.branchId + ' · ' + b.name}" th:selected="${filterBranch == b.branchId}"></option>
+                    </select>
+                </div>
+                <div>
+                    <label>Medicine</label>
+                    <select name="medicineId">
+                        <option value="">All Medicines</option>
+                        <option th:each="m : ${medicines}" th:value="${m.medicineId}" th:text="${m.brandName + ' ' + m.strength}" th:selected="${filterMedicine == m.medicineId}"></option>
+                    </select>
+                </div>
+                <div><label>Batch</label><input name="batchNumber" th:value="${filterBatch}" placeholder="Batch prefix"/></div>
+                <div><label>Sale Date (YYYY-MM-DD)</label><input name="date" th:value="${filterDate}" placeholder="2026-11-26"/></div>
+                <div style="display:flex; align-items:end;"><button type="submit" class="btn btn-primary">Apply Filter</button></div>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-top:0;">Stock by Branch &amp; Batch</h3>
+            <table>
+                <thead><tr><th>Branch</th><th>Batch</th><th>Medicine</th><th>Expiry</th><th class="num">Units</th><th>Status</th></tr></thead>
+                <tbody>
+                <tr th:each="b : ${batches}">
+                    <td th:text="${b.branchId}"></td>
+                    <td th:text="${b.batchNumber}"></td>
+                    <td th:text="${b.medicineId}"></td>
+                    <td th:text="${b.expiryDate}"></td>
+                    <td class="num" th:text="${b.quantityUnits}"></td>
+                    <td th:text="${b.status}" th:classappend="${b.discrepancyFlagged} ? 'status-bad' : 'status-ok'"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-top:0;">Recent Synchronized Sales</h3>
+            <table>
+                <thead><tr><th>Branch</th><th>Receipt</th><th>Cashier</th><th>Sold At</th><th class="num">Amount (BDT)</th></tr></thead>
+                <tbody>
+                <tr th:each="s : ${recentSales}">
+                    <td th:text="${s.branchId}"></td>
+                    <td th:text="${s.receiptNumber}"></td>
+                    <td th:text="${s.cashierUsername}"></td>
+                    <td th:text="${s.soldAt}"></td>
+                    <td class="num" th:text="${s.totalAmount}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

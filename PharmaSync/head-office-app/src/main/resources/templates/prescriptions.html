@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Prescription Reports')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: shell('prescriptions', 'Chain Prescription Register')}">
+    <div th:fragment="pageContent">
+        <div class="card">
+            <table>
+                <thead><tr><th>Branch</th><th>Patient Name</th><th>Prescriber Reg No</th><th>Prescription Date</th><th>Receipt</th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${prescriptions}">
+                    <td th:text="${p.branchId}"></td>
+                    <td th:text="${p.patientName}"></td>
+                    <td th:text="${p.prescriberRegNo}"></td>
+                    <td th:text="${p.prescriptionDate}"></td>
+                    <td th:text="${p.sale.receiptNumber}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

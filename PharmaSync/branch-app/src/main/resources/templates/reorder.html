@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Reorder Suggestions')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: shell('reorder', 'Automatic Reorder Suggestions (FR9)')}">
+    <div th:fragment="pageContent">
+        <div class="card">
+            <table>
+                <thead><tr><th>Medicine</th><th class="num">30-Day Sales</th><th class="num">Avg/Day</th><th class="num">Lead Time</th><th class="num">Safety Stock</th><th class="num">Reorder Point</th><th class="num">Available</th><th class="num">Suggested Order</th></tr></thead>
+                <tbody>
+                <tr th:each="s : ${suggestions}">
+                    <td th:text="${s.medicineName}"></td>
+                    <td class="num" th:text="${s.total30DaySalesUnits}"></td>
+                    <td class="num" th:text="${s.averageDailySales}"></td>
+                    <td class="num" th:text="${s.supplierLeadTimeDays + ' d'}"></td>
+                    <td class="num" th:text="${s.safetyStockUnits}"></td>
+                    <td class="num" th:text="${s.reorderPointUnits}"></td>
+                    <td class="num" th:text="${s.currentAvailableUnits}"></td>
+                    <td class="num" th:classappend="${s.suggestedOrderUnits > 0} ? 'status-warn' : 'status-ok'" th:text="${s.suggestedOrderUnits}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

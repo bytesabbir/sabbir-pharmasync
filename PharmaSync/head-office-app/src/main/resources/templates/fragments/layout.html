@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${title} + ' — PharmaSync Head Office'"></title>
+    <link rel="stylesheet" th:href="@{/css/pharmasync-ho.css}"/>
+</head>
+<body>
+<div th:fragment="shell(activePage, pageTitle)">
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">PharmaSync Head Office</div>
+            <a class="nav-link" th:classappend="${activePage == 'dashboard'} ? 'active'" th:href="@{/}">Central Dashboard</a>
+            <a class="nav-link" th:classappend="${activePage == 'branches'} ? 'active'" th:href="@{/branches}">Branch Management</a>
+            <a class="nav-link" th:classappend="${activePage == 'catalogue'} ? 'active'" th:href="@{/catalogue}">Medicine Catalogue</a>
+            <a class="nav-link" th:classappend="${activePage == 'pricing'} ? 'active'" th:href="@{/pricing}">Regional Pricing</a>
+            <a class="nav-link" th:classappend="${activePage == 'inventory'} ? 'active'" th:href="@{/inventory}">Central Inventory</a>
+            <a class="nav-link" th:classappend="${activePage == 'recalls'} ? 'active'" th:href="@{/recalls}">Batch Recall Management</a>
+            <a class="nav-link" th:classappend="${activePage == 'transfers'} ? 'active'" th:href="@{/transfers}">Transfer Monitoring</a>
+            <a class="nav-link" th:classappend="${activePage == 'sync-monitor'} ? 'active'" th:href="@{/sync-monitor}">Sync Monitoring</a>
+            <a class="nav-link" th:classappend="${activePage == 'conflicts'} ? 'active'" th:href="@{/conflicts}">Conflict Reports</a>
+            <a class="nav-link" th:classappend="${activePage == 'prescriptions'} ? 'active'" th:href="@{/prescriptions}">Prescription Reports</a>
+            <a class="nav-link" th:classappend="${activePage == 'expiry'} ? 'active'" th:href="@{/expiry}">Expiry Reports</a>
+            <a class="nav-link" th:classappend="${activePage == 'reorder'} ? 'active'" th:href="@{/reorder}">Reorder Reports</a>
+        </aside>
+        <div class="main-area">
+            <header class="topbar">
+                <strong th:text="${pageTitle}">Central Dashboard</strong>
+                <form th:action="@{/logout}" method="post" style="margin:0;">
+                    <button type="submit" class="btn btn-outline">Logout (Admin)</button>
+                </form>
+            </header>
+            <main class="content">
+                <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+                <div th:replace="~{::pageContent}"></div>
+            </main>
+        </div>
+    </div>
+</div>
+</body>
+</html>

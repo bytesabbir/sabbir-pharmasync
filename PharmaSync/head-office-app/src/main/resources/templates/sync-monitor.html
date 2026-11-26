@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Sync Monitoring')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: shell('sync-monitor', 'Branch Synchronization Monitoring')}">
+    <div th:fragment="pageContent">
+        <div class="card">
+            <h3 style="margin-top:0;">Branch Sync Status</h3>
+            <table>
+                <thead><tr><th>Branch</th><th>Name</th><th>Region</th><th>Last Sync At</th><th class="num">Last Ack Sequence</th></tr></thead>
+                <tbody>
+                <tr th:each="b : ${branches}">
+                    <td th:text="${b.branchId}"></td>
+                    <td th:text="${b.name}"></td>
+                    <td th:text="${b.regionCode}"></td>
+                    <td th:text="${b.lastSyncAt != null ? b.lastSyncAt : 'Never'}"></td>
+                    <td class="num" th:text="${b.lastAckSequence}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="card">
+            <h3 style="margin-top:0;">Recent Acknowledged Operations (Idempotent Log)</h3>
+            <table>
+                <thead><tr><th>Operation UUID</th><th>Branch</th><th>Type</th><th class="num">Seq</th><th>Acknowledged At</th></tr></thead>
+                <tbody>
+                <tr th:each="a : ${acks}">
+                    <td style="font-family:monospace; font-size:12px;" th:text="${a.operationId}"></td>
+                    <td th:text="${a.branchId}"></td>
+                    <td th:text="${a.operationType}"></td>
+                    <td class="num" th:text="${a.sequenceNumber}"></td>
+                    <td th:text="${a.acknowledgedAt}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

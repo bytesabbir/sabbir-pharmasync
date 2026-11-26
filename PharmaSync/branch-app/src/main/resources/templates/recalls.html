@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Recall Notifications')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: shell('recalls', 'Batch Recall Notifications')}">
+    <div th:fragment="pageContent">
+        <div class="card">
+            <table>
+                <thead><tr><th>Recall ID</th><th>Batch Number</th><th>Medicine ID</th><th>Reason</th><th>Central Recall Time</th><th>Received At Branch</th></tr></thead>
+                <tbody>
+                <tr th:each="r : ${recalls}">
+                    <td th:text="${r.recallId}"></td>
+                    <td th:text="${r.batchNumber}"></td>
+                    <td th:text="${r.medicineId}"></td>
+                    <td th:text="${r.reason}"></td>
+                    <td th:text="${r.recalledAt}"></td>
+                    <td th:text="${r.receivedAtBranchAt}"></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(recalls)}"><td colspan="6" style="color:var(--muted);">No active batch recalls received.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

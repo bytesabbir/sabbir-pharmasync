@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Expiry Reports')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: shell('expiry', 'Chain Expiry Report (&le; 90 Days)')}">
+    <div th:fragment="pageContent">
+        <div class="card">
+            <table>
+                <thead><tr><th>Branch</th><th>Batch</th><th>Medicine</th><th>Expiry Date</th><th class="num">Units</th><th>Status</th></tr></thead>
+                <tbody>
+                <tr th:each="b : ${expiringBatches}">
+                    <td th:text="${b.branchId}"></td>
+                    <td th:text="${b.batchNumber}"></td>
+                    <td th:text="${b.medicineId}"></td>
+                    <td class="status-warn" th:text="${b.expiryDate}"></td>
+                    <td class="num" th:text="${b.quantityUnits}"></td>
+                    <td th:text="${b.status}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

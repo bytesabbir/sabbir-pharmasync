@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Admin Login — PharmaSync Head Office</title>
+    <link rel="stylesheet" th:href="@{/css/pharmasync-ho.css}"/>
+</head>
+<body style="display:flex; align-items:center; justify-content:center; min-height:100vh;">
+<div class="card" style="width:380px; max-width:92%;">
+    <h2 style="margin-top:0; color:var(--green-dark);">PharmaSync Head Office</h2>
+    <p style="font-size:13px; color:var(--muted);">Central Inventory &amp; Chain Governance</p>
+    <form th:action="@{/login}" method="post">
+        <div style="margin-bottom:12px;"><label>Username</label><input name="username" value="admin" required/></div>
+        <div style="margin-bottom:16px;"><label>Password</label><input name="password" type="password" value="admin123" required/></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+    </form>
+    <p style="font-size:12px; color:var(--muted); margin-top:14px;">Demo Admin: admin / admin123</p>
+</div>
+</body>
+</html>

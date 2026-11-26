@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Returns')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: shell('returns', 'Customer Returns')}">
+    <div th:fragment="pageContent">
+        <div class="card">
+            <h3 style="margin-top:0;">Process Sale Return</h3>
+            <form th:action="@{/returns}" method="post">
+                <div class="form-row">
+                    <div><label>Receipt Number</label><input name="receiptNumber" required placeholder="BR-01-..."/></div>
+                    <div><label>Medicine ID</label><input name="medicineId" required placeholder="MED-001"/></div>
+                    <div><label>Batch Number</label><input name="batchNumber" required placeholder="B-NAPA-01"/></div>
+                    <div><label>Returned Base Units</label><input name="returnedBaseUnits" type="number" min="1" required/></div>
+                    <div><label>Reason</label><input name="reason" required placeholder="Unopened pack return"/></div>
+                </div>
+                <button type="submit" class="btn btn-primary">Process Return</button>
+            </form>
+        </div>
+        <div class="card">
+            <h3 style="margin-top:0;">Return History</h3>
+            <table>
+                <thead><tr><th>Receipt</th><th>Medicine</th><th>Batch</th><th class="num">Units</th><th class="num">Refund</th><th>Reason</th></tr></thead>
+                <tbody>
+                <tr th:each="r : ${returns}">
+                    <td th:text="${r.receiptNumber}"></td>
+                    <td th:text="${r.medicineId}"></td>
+                    <td th:text="${r.batchNumber}"></td>
+                    <td class="num" th:text="${r.returnedBaseUnits}"></td>
+                    <td class="num" th:text="${r.refundAmount}"></td>
+                    <td th:text="${r.reason}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

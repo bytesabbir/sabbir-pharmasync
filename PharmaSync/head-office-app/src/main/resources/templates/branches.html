@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Branches')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: shell('branches', 'Branch Management')}">
+    <div th:fragment="pageContent">
+        <div class="card">
+            <h3 style="margin-top:0;">Register / Update Branch</h3>
+            <form th:action="@{/branches}" method="post" class="form-row">
+                <div><label>Branch ID</label><input name="branchId" required placeholder="BR-04"/></div>
+                <div><label>Name</label><input name="name" required placeholder="Rajshahi Branch"/></div>
+                <div><label>Region</label><input name="regionCode" required placeholder="RAJSHAHI"/></div>
+                <div><label>Device Secret</label><input name="deviceSecret" required placeholder="branch-04-secret"/></div>
+                <div style="display:flex; align-items:end;"><button type="submit" class="btn btn-primary">Save Branch</button></div>
+            </form>
+        </div>
+        <div class="card">
+            <table>
+                <thead><tr><th>ID</th><th>Name</th><th>Region</th><th>Last Sync</th><th class="num">Last Ack Seq</th></tr></thead>
+                <tbody>
+                <tr th:each="b : ${branches}">
+                    <td th:text="${b.branchId}"></td>
+                    <td th:text="${b.name}"></td>
+                    <td th:text="${b.regionCode}"></td>
+                    <td th:text="${b.lastSyncAt != null ? b.lastSyncAt : 'Never'}"></td>
+                    <td class="num" th:text="${b.lastAckSequence}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

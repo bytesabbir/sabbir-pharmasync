@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Batch Recall Management')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: shell('recalls', 'Batch Recall Management & Consolidated Report')}">
+    <div th:fragment="pageContent">
+        <div class="card">
+            <h3 style="margin-top:0;">Issue Central Batch Recall (FR7)</h3>
+            <form th:action="@{/recalls}" method="post" class="form-row">
+                <div><label>Batch Number</label><input name="batchNumber" required placeholder="e.g. B-NAPA-01"/></div>
+                <div><label>Medicine ID</label><input name="medicineId" required placeholder="e.g. MED-001"/></div>
+                <div><label>Recall Reason</label><input name="reason" required placeholder="Manufacturer stability alert"/></div>
+                <div style="display:flex; align-items:end;"><button type="submit" class="btn btn-danger">Issue Recall</button></div>
+            </form>
+        </div>
+        <div class="card">
+            <h3 style="margin-top:0;">Consolidated Recall Reports</h3>
+            <table>
+                <thead><tr><th>Recall ID</th><th>Batch</th><th>Medicine</th><th>Reason</th><th>Recalled At</th><th>Remaining Units by Branch</th><th class="num">Sold After Recall</th></tr></thead>
+                <tbody>
+                <tr th:each="r : ${reports}">
+                    <td th:text="${r.recall.recallId}"></td>
+                    <td th:text="${r.recall.batchNumber}"></td>
+                    <td th:text="${r.recall.medicineId}"></td>
+                    <td th:text="${r.recall.reason}"></td>
+                    <td th:text="${r.recall.recalledAt}"></td>
+                    <td th:text="${r.remainingRecalledUnitsByBranch}"></td>
+                    <td class="num" th:classappend="${r.totalSoldAfterRecallTime > 0} ? 'status-bad' : 'status-ok'" th:text="${r.totalSoldAfterRecallTime}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Transfers')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: shell('transfers', 'Branch-to-Branch Stock Transfers')}">
+    <div th:fragment="pageContent">
+        <div class="card">
+            <h3 style="margin-top:0;">Dispatch Stock Transfer</h3>
+            <form th:action="@{/transfers/dispatch}" method="post">
+                <div class="form-row">
+                    <div>
+                        <label>Destination Branch</label>
+                        <select name="destinationBranchId">
+                            <option value="BR-02">BR-02 (Chattogram GEC)</option>
+                            <option value="BR-03">BR-03 (Sylhet Zindabazar)</option>
+                            <option value="BR-01">BR-01 (Dhaka Dhanmondi)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Source Batch</label>
+                        <select name="batchNumber" required>
+                            <option th:each="b : ${batches}" th:value="${b.batchNumber}" th:text="${b.batchNumber + ' (' + b.quantityUnits + ' units)'}"></option>
+                        </select>
+                    </div>
+                    <div><label>Quantity (Units)</label><input name="quantityUnits" type="number" min="1" required/></div>
+                </div>
+                <button type="submit" class="btn btn-primary">Dispatch Transfer</button>
+            </form>
+        </div>
+        <div class="card">
+            <h3 style="margin-top:0;">Transfer Log</h3>
+            <table>
+                <thead><tr><th>Transfer ID</th><th>From &rarr; To</th><th>Batch</th><th class="num">Dispatched</th><th class="num">Received</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody>
+                <tr th:each="t : ${transfers}">
+                    <td th:text="${t.transferId}"></td>
+                    <td th:text="${t.sourceBranchId + ' -> ' + t.destinationBranchId}"></td>
+                    <td th:text="${t.batchNumber}"></td>
+                    <td class="num" th:text="${t.dispatchedQuantityUnits}"></td>
+                    <td class="num" th:text="${t.receivedQuantityUnits}"></td>
+                    <td th:text="${t.status}"></td>
+                    <td>
+                        <form th:if="${t.status.name() != 'RECEIVED'}" th:action="@{'/transfers/' + ${t.transferId} + '/receive'}" method="post" style="display:flex; gap:6px;">
+                            <input type="number" name="receivedQuantityUnits" th:value="${t.dispatchedQuantityUnits}" min="0" style="width:80px;"/>
+                            <button type="submit" class="btn btn-outline">Confirm Receive</button>
+                        </form>
+                        <span th:if="${t.discrepancyNote}" class="status-bad" th:text="${t.discrepancyNote}"></span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

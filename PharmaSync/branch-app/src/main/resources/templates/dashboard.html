@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: shell('dashboard', 'Branch Dashboard')}">
+    <div th:fragment="pageContent">
+        <div class="grid-kpi">
+            <div class="card"><div class="kpi-label">Catalogue Medicines</div><div class="kpi-value" th:text="${medicineCount}">0</div></div>
+            <div class="card"><div class="kpi-label">Active Safe Units</div><div class="kpi-value" th:text="${totalUnits}">0</div></div>
+            <div class="card"><div class="kpi-label">Local Sales Processed</div><div class="kpi-value" th:text="${salesCount}">0</div></div>
+            <div class="card"><div class="kpi-label">Expiring (&le; 90 Days)</div><div class="kpi-value" th:text="${expiringSoonCount}">0</div></div>
+            <div class="card"><div class="kpi-label">Recall Notices</div><div class="kpi-value" th:text="${recallCount}">0</div></div>
+        </div>
+        <div class="card">
+            <h3 style="margin-top:0;">Recent Local Sales</h3>
+            <table>
+                <thead><tr><th>Receipt</th><th>Cashier</th><th>Sold At</th><th class="num">Total (BDT)</th></tr></thead>
+                <tbody>
+                <tr th:each="s : ${recentSales}">
+                    <td th:text="${s.receiptNumber}"></td>
+                    <td th:text="${s.cashierUsername}"></td>
+                    <td th:text="${s.soldAt}"></td>
+                    <td class="num" th:text="${s.totalAmount}"></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(recentSales)}"><td colspan="4" style="color:var(--muted);">No local sales yet. Open POS / Sales to process a sale.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

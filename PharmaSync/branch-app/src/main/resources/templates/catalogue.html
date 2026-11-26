@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Medicine Catalogue')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: shell('catalogue', 'Medicine Catalogue & Pack Hierarchy')}">
+    <div th:fragment="pageContent">
+        <div class="card">
+            <table>
+                <thead><tr><th>ID</th><th>Brand</th><th>Generic</th><th>Strength</th><th>Form</th><th>Barcode</th><th>Pack Hierarchy</th><th class="num">Tablet Price</th><th>Rx</th></tr></thead>
+                <tbody>
+                <tr th:each="m : ${medicines}">
+                    <td th:text="${m.medicineId}"></td>
+                    <td th:text="${m.brandName}"></td>
+                    <td th:text="${m.genericName}"></td>
+                    <td th:text="${m.strength}"></td>
+                    <td th:text="${m.dosageForm}"></td>
+                    <td th:text="${m.barcode}"></td>
+                    <td th:text="${'1 Box = ' + m.stripsPerBox + ' Strips · 1 Strip = ' + m.tabletsPerStrip + ' Tabs'}"></td>
+                    <td class="num" th:text="${m.baseTabletPrice}"></td>
+                    <td th:text="${m.prescriptionOnly ? 'Rx Required' : 'OTC'}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

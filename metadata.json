@@ -1,0 +1,8 @@
+{
+  "name": "PharmaSync",
+  "description": "Offline-First Inventory and Point of Sale System for Pharmacy Chains (Java 21 / Spring Boot 3 Multi-Module Project + Interactive Simulator)",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

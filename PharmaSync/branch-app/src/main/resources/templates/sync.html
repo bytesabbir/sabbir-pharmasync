@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Synchronization Status')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: shell('sync', 'Transactional Outbox & Synchronization')}">
+    <div th:fragment="pageContent">
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+                <div>Last Ack Sequence: <strong th:text="${syncState.lastAckSequenceNumber}">0</strong> · Acknowledged Ops: <strong th:text="${ackedCount}">0</strong> · Pending Ops: <strong th:text="${pendingCount}">0</strong></div>
+                <div style="font-size:13px; color:var(--muted);" th:text="${'Last Sync: ' + (syncState.lastSuccessfulSyncAt != null ? syncState.lastSuccessfulSyncAt : 'Never')}"></div>
+            </div>
+            <div style="display:flex; gap:10px;">
+                <form th:action="@{/sync/toggle-offline}" method="post">
+                    <input type="hidden" name="offline" th:value="${!isOffline}"/>
+                    <button type="submit" class="btn btn-outline" th:text="${isOffline ? 'Reconnect (Go Online)' : 'Simulate 72h Offline'}"></button>
+                </form>
+                <form th:action="@{/sync/run}" method="post">
+                    <button type="submit" class="btn btn-primary">Synchronize Now</button>
+                </form>
+            </div>
+        </div>
+        <div class="card">
+            <h3 style="margin-top:0;">Local Outbox Queue (Latest 50)</h3>
+            <table>
+                <thead><tr><th>Seq</th><th>Operation ID (UUID)</th><th>Type</th><th>Status</th><th>Retries</th><th>Created At</th></tr></thead>
+                <tbody>
+                <tr th:each="e : ${outboxEvents}">
+                    <td class="num" th:text="${e.sequenceNumber}"></td>
+                    <td style="font-family:monospace; font-size:12px;" th:text="${e.operationId}"></td>
+                    <td th:text="${e.operationType}"></td>
+                    <td th:text="${e.syncStatus}"></td>
+                    <td class="num" th:text="${e.retryCount}"></td>
+                    <td th:text="${e.createdAt}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('POS / Sales')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: shell('pos', 'Offline POS & Checkout')}">
+    <div th:fragment="pageContent">
+        <div class="card">
+            <h3 style="margin-top:0;">Barcode Lookup (Adapter &lt; 50ms)</h3>
+            <div style="display:flex; gap:10px; max-width:540px;">
+                <input id="barcodeInput" type="text" placeholder="Scan or enter barcode (e.g. 8901001001 or 8901001002)"/>
+                <button type="button" class="btn btn-outline" onclick="lookupBarcode()">Lookup</button>
+            </div>
+            <div id="barcodeResult" style="margin-top:10px; font-size:13px; color:var(--muted);"></div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-top:0;">Process Sale (FEFO + Unit Hierarchy + Prescription Check)</h3>
+            <form th:action="@{/pos/checkout-form}" method="post">
+                <div class="form-row">
+                    <div>
+                        <label for="medicineId">Medicine</label>
+                        <select id="medicineId" name="medicineId" required>
+                            <option th:each="m : ${medicines}" th:value="${m.medicineId}"
+                                    th:text="${m.brandName + ' ' + m.strength + (m.prescriptionOnly ? ' [Rx Only]' : ' [OTC]') + ' — BDT ' + m.baseTabletPrice}"></option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="unitLevel">Pack Unit (Box &rarr; Strip &rarr; Tablet)</label>
+                        <select id="unitLevel" name="unitLevel">
+                            <option value="TABLET">Tablet (Base Unit)</option>
+                            <option value="STRIP">Strip</option>
+                            <option value="BOX">Box</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="quantity">Quantity</label>
+                        <input id="quantity" name="quantity" type="number" min="1" value="1" required/>
+                    </div>
+                </div>
+                <div class="form-row" style="border-top:1px solid var(--border); padding-top:12px;">
+                    <div>
+                        <label for="prescriberRegNo">Prescriber Reg No (Required for Rx Only)</label>
+                        <input id="prescriberRegNo" name="prescriberRegNo" type="text" placeholder="e.g. BMDC-45210"/>
+                    </div>
+                    <div>
+                        <label for="patientName">Patient Name</label>
+                        <input id="patientName" name="patientName" type="text" placeholder="Patient full name"/>
+                    </div>
+                    <div>
+                        <label for="prescriptionDate">Prescription Date</label>
+                        <input id="prescriptionDate" name="prescriptionDate" type="date"/>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Complete Sale &amp; Print Receipt</button>
+            </form>
+        </div>
+
+        <div class="card" th:if="${receiptText}">
+            <h3 style="margin-top:0;">Printed Receipt (Mock Printer Adapter)</h3>
+            <pre class="receipt" th:text="${receiptText}"></pre>
+        </div>
+
+        <script>
+            async function lookupBarcode() {
+                const code = document.getElementById('barcodeInput').value.trim();
+                const out = document.getElementById('barcodeResult');
+                if (!code) return;
+                const t0 = performance.now();
+                const res = await fetch('/api/pos/barcode/' + encodeURIComponent(code));
+                const ms = (performance.now() - t0).toFixed(1);
+                if (!res.ok) {
+                    out.textContent = 'Medicine not found (' + ms + ' ms)';
+                    return;
+                }
+                const data = await res.json();
+                document.getElementById('medicineId').value = data.medicineId;
+                out.textContent = data.brandName + ' (' + data.genericName + ' ' + data.strength + ') · Safe Stock: ' + data.availableSafeUnits + ' units · Tablet: BDT ' + data.tabletPrice + ' · Lookup: ' + ms + ' ms';
+            }
+        </script>
+    </div>
+</div>
+</body>
+</html>

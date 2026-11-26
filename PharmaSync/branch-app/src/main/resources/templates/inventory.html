@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Batch Inventory')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: shell('inventory', 'Batch Inventory (FEFO Sorted)')}">
+    <div th:fragment="pageContent">
+        <div class="card">
+            <table>
+                <thead><tr><th>Batch No</th><th>Medicine ID</th><th>Expiry Date</th><th class="num">Units</th><th class="num">Buy Price</th><th class="num">Sell Price</th><th>Status</th></tr></thead>
+                <tbody>
+                <tr th:each="b : ${batches}">
+                    <td th:text="${b.batchNumber}"></td>
+                    <td th:text="${b.medicineId}"></td>
+                    <td th:text="${b.expiryDate}"></td>
+                    <td class="num" th:text="${b.quantityUnits}"></td>
+                    <td class="num" th:text="${b.purchasePrice}"></td>
+                    <td class="num" th:text="${b.sellingPrice}"></td>
+                    <td th:text="${b.status}" th:classappend="${b.status.name() == 'ACTIVE'} ? 'status-ok' : 'status-bad'"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

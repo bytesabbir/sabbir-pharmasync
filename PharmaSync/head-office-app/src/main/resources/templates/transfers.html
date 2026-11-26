@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Transfer Monitoring')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: shell('transfers', 'Branch-to-Branch Transfer Monitoring')}">
+    <div th:fragment="pageContent">
+        <div class="card">
+            <table>
+                <thead><tr><th>Transfer ID</th><th>From &rarr; To</th><th>Medicine</th><th>Batch</th><th class="num">Dispatched</th><th class="num">Received</th><th>Status</th><th>Discrepancy</th></tr></thead>
+                <tbody>
+                <tr th:each="t : ${transfers}">
+                    <td th:text="${t.transferId}"></td>
+                    <td th:text="${t.sourceBranchId + ' -> ' + t.destinationBranchId}"></td>
+                    <td th:text="${t.medicineId}"></td>
+                    <td th:text="${t.batchNumber}"></td>
+                    <td class="num" th:text="${t.dispatchedQuantityUnits}"></td>
+                    <td class="num" th:text="${t.receivedQuantityUnits}"></td>
+                    <td th:text="${t.status}"></td>
+                    <td th:text="${t.discrepancyNote != null ? t.discrepancyNote : 'None'}" th:classappend="${t.discrepancyNote != null} ? 'status-bad' : 'status-ok'"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

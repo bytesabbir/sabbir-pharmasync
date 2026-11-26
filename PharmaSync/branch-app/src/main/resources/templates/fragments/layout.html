@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${title} + ' — PharmaSync Branch'"></title>
+    <link rel="stylesheet" th:href="@{/css/pharmasync.css}"/>
+</head>
+<body>
+<div th:fragment="shell(activePage, pageTitle)">
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">PharmaSync Branch</div>
+            <a class="nav-link" th:classappend="${activePage == 'dashboard'} ? 'active'" th:href="@{/}">Dashboard</a>
+            <a class="nav-link" th:classappend="${activePage == 'pos'} ? 'active'" th:href="@{/pos}">POS / Sales</a>
+            <a class="nav-link" th:classappend="${activePage == 'catalogue'} ? 'active'" th:href="@{/catalogue}">Medicine Catalogue</a>
+            <a class="nav-link" th:classappend="${activePage == 'inventory'} ? 'active'" th:href="@{/inventory}">Batch Inventory</a>
+            <a class="nav-link" th:classappend="${activePage == 'receiving'} ? 'active'" th:href="@{/receiving}">Stock Receiving</a>
+            <a class="nav-link" th:classappend="${activePage == 'counting'} ? 'active'" th:href="@{/counting}">Stock Counting</a>
+            <a class="nav-link" th:classappend="${activePage == 'returns'} ? 'active'" th:href="@{/returns}">Returns</a>
+            <a class="nav-link" th:classappend="${activePage == 'transfers'} ? 'active'" th:href="@{/transfers}">Transfers</a>
+            <a class="nav-link" th:classappend="${activePage == 'prescriptions'} ? 'active'" th:href="@{/prescriptions}">Prescription Register</a>
+            <a class="nav-link" th:classappend="${activePage == 'recalls'} ? 'active'" th:href="@{/recalls}">Recall Notifications</a>
+            <a class="nav-link" th:classappend="${activePage == 'sync'} ? 'active'" th:href="@{/sync}">Synchronization Status</a>
+            <a class="nav-link" th:classappend="${activePage == 'expiry'} ? 'active'" th:href="@{/expiry}">Expiry Report</a>
+            <a class="nav-link" th:classappend="${activePage == 'reorder'} ? 'active'" th:href="@{/reorder}">Reorder Suggestions</a>
+        </aside>
+        <div class="main-area">
+            <header class="topbar">
+                <div>
+                    <strong th:text="${pageTitle}">Page</strong>
+                    <span style="color: var(--muted); font-size: 13px; margin-left: 8px;"
+                          th:text="${branchId} + ' · ' + ${branchName}"></span>
+                </div>
+                <div style="display:flex; align-items:center; gap:14px; font-size:13px;">
+                    <span th:if="${isOffline}" class="status-warn">Network: OFFLINE</span>
+                    <span th:unless="${isOffline}" class="status-ok">Network: ONLINE</span>
+                    <span>Pending Outbox: <strong th:text="${pendingCount}">0</strong></span>
+                    <form th:action="@{/logout}" method="post" style="margin:0;">
+                        <button type="submit" class="btn btn-outline">Logout</button>
+                    </form>
+                </div>
+            </header>
+            <main class="content">
+                <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+                <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+                <div th:replace="~{::pageContent}"></div>
+            </main>
+        </div>
+    </div>
+</div>
+</body>
+</html>
